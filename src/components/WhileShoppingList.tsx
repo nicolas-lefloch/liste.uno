@@ -2,6 +2,7 @@ import React from 'react';
 import type { Category } from '../datatypes/Category';
 import WhileShoppingItemRow from './WhileShoppingItemRow';
 import CategoryIcon from './CategoryIcon';
+import CategorizationService from '../services/CategorizationService';
 import { useShoppingList } from '../services/ShoppingList.newservice';
 
 const WhileShoppingList: React.FC = () => {
@@ -34,7 +35,7 @@ const WhileShoppingList: React.FC = () => {
         <li key={category ? category.name : 'Inconnue'} className="category-listing">
             <div className="category-label">
                 <CategoryIcon category={category} />
-                <p>{category?.name || 'Inconnue'}</p>
+                <p>{category ? CategorizationService.getCategoryLabel(category) : 'Inconnue'}</p>
             </div>
             <ol>
                 {generateItemsOfCategory(category)}

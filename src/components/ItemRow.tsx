@@ -58,7 +58,7 @@ const ItemRow = (props: Props) => {
                     size={50}
                     category={category}
                 />
-                {category.name}
+                {CategorizationService.getCategoryLabel(category)}
             </>,
             1000,
         );

@@ -27,7 +27,7 @@ const CategoryIcon: React.FC<Props> = ({
     <button
       type="button"
       className="category-icon"
-      title={category != null ? category.name : ""}
+      title={category != null ? CategorizationService.getCategoryLabel(category) : ""}
       onClick={onClick}
     >
       {getCategoryImage()}

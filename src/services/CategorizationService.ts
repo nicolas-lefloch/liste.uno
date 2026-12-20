@@ -27,6 +27,19 @@ import OilsAndVinegarIcon from '~/assets/svg/olive-oil-icon.svg?react';
 import SpiceIcon from '~/assets/svg/spice-icon.svg?react';
 import WineIcon from '~/assets/svg/wine-icon.svg?react';
 import WorldCuisineIcon from '~/assets/svg/world-cuisine-icon.svg?react';
+import BabyIcon from '~/assets/svg/baby-icon.svg?react';
+import PetIcon from '~/assets/svg/pet-icon.svg?react';
+import PastaIcon from '~/assets/svg/pasta-icon.svg?react';
+import CheeseIcon from '~/assets/svg/cheese-icon.svg?react';
+import ToolsIcon from '~/assets/svg/tools-icon.svg?react';
+import SauceIcon from '~/assets/svg/sauce-icon.svg?react';
+import SnackIcon from '~/assets/svg/snack-icon.svg?react';
+import BakingIcon from '~/assets/svg/baking-icon.svg?react';
+import CoffeeIcon from '~/assets/svg/coffee-icon.svg?react';
+import VegetarianIcon from '~/assets/svg/vegetarian-icon.svg?react';
+import ReadyMealIcon from '~/assets/svg/ready-meal-icon.svg?react';
+import StationeryIcon from '~/assets/svg/stationery-icon.svg?react';
+import GardenIcon from '~/assets/svg/garden-icon.svg?react';
 import QuantityComputingService from './QuantityComputing.service';
 
 if (!getApps().length) {
@@ -50,8 +63,9 @@ export default class CategorizationService {
      * Correspondence table between categories name and their images
      * Image are not stored in the category object because we send the raw category object to db
      * and we do not want db to store the category images
+     * The category name is the key used in db: to change the displayed text only, set a label
      */
-    private static appCategoriesImage: { category: Category, icon?: CategoryImage }[] = [
+    private static appCategoriesImage: { category: Category, label?: string, icon?: CategoryImage }[] = [
         {
             category: { name: 'Bières' },
             icon: { type: 'SVGAsComponent', image: BeerIcon, iconURL: `/category-icons/beer-icon.svg` },
@@ -94,6 +108,7 @@ export default class CategorizationService {
         },
         {
             category: { name: 'Viande' },
+            label: 'Viande et charcuterie',
             icon: { type: 'SVGAsComponent', image: MeatIcon, iconURL: `/category-icons/meat-icon.svg` },
         },
         {
@@ -148,6 +163,58 @@ export default class CategorizationService {
             category: { name: 'Pharmacie' },
             icon: { type: 'SVGAsComponent', image: HealthIcon, iconURL: `/category-icons/health-icon.svg` },
         },
+        {
+            category: { name: 'Bébé' },
+            icon: { type: 'SVGAsComponent', image: BabyIcon, iconURL: `/category-icons/baby-icon.svg` },
+        },
+        {
+            category: { name: 'Animaux' },
+            icon: { type: 'SVGAsComponent', image: PetIcon, iconURL: `/category-icons/pet-icon.svg` },
+        },
+        {
+            category: { name: 'Pâtes, riz et féculents' },
+            icon: { type: 'SVGAsComponent', image: PastaIcon, iconURL: `/category-icons/pasta-icon.svg` },
+        },
+        {
+            category: { name: 'Fromages' },
+            icon: { type: 'SVGAsComponent', image: CheeseIcon, iconURL: `/category-icons/cheese-icon.svg` },
+        },
+        {
+            category: { name: 'Maison et bricolage' },
+            icon: { type: 'SVGAsComponent', image: ToolsIcon, iconURL: `/category-icons/tools-icon.svg` },
+        },
+        {
+            category: { name: 'Sauces et condiments' },
+            icon: { type: 'SVGAsComponent', image: SauceIcon, iconURL: `/category-icons/sauce-icon.svg` },
+        },
+        {
+            category: { name: 'Apéritif' },
+            icon: { type: 'SVGAsComponent', image: SnackIcon, iconURL: `/category-icons/snack-icon.svg` },
+        },
+        {
+            category: { name: 'Aide à la pâtisserie' },
+            icon: { type: 'SVGAsComponent', image: BakingIcon, iconURL: `/category-icons/baking-icon.svg` },
+        },
+        {
+            category: { name: 'Café et thé' },
+            icon: { type: 'SVGAsComponent', image: CoffeeIcon, iconURL: `/category-icons/coffee-icon.svg` },
+        },
+        {
+            category: { name: 'Végétarien' },
+            icon: { type: 'SVGAsComponent', image: VegetarianIcon, iconURL: `/category-icons/vegetarian-icon.svg` },
+        },
+        {
+            category: { name: 'Traiteur' },
+            icon: { type: 'SVGAsComponent', image: ReadyMealIcon, iconURL: `/category-icons/ready-meal-icon.svg` },
+        },
+        {
+            category: { name: 'Papeterie' },
+            icon: { type: 'SVGAsComponent', image: StationeryIcon, iconURL: `/category-icons/stationery-icon.svg` },
+        },
+        {
+            category: { name: 'Jardin et fleurs' },
+            icon: { type: 'SVGAsComponent', image: GardenIcon, iconURL: `/category-icons/garden-icon.svg` },
+        },
     ];
 
     /**
@@ -158,6 +225,16 @@ export default class CategorizationService {
         return CategorizationService.appCategoriesImage.find(
             (c) => c.category.name === category.name,
         )?.icon;
+    }
+
+    /**
+     * Determine the text to display for a category
+     * @param category The category
+     */
+    public static getCategoryLabel(category: Category): string {
+        return CategorizationService.appCategoriesImage.find(
+            (c) => c.category.name === category.name,
+        )?.label ?? category.name;
     }
 
     /**
